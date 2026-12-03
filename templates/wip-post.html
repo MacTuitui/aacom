@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <article>
+    <p class="wip-meta">
+      <a href="{{ get_url(path='@/wip/_index.md') }}">Work in progress</a>
+      · <time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time>
+    </p>
+    <h1>{{ page.title }}</h1>
+    {{ page.content | safe }}
+
+    {% if page.extra.work %}
+      {% set work = get_page(path=page.extra.work) %}
+      <p class="wip-meta">Finished piece: <a href="{{ work.permalink }}">{{ work.title }}</a></p>
+    {% endif %}
+  </article>
+{% endblock content %}

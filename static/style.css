@@ -184,22 +184,150 @@ article blockquote > :last-child {
 }
 .home-projects {
   display: grid;
-  gap: 2rem;
-  margin-block: 3rem;
+  gap: 2.5rem 2rem;
+ margin-block: 2rem 3rem;
 }
 
 .home-projects figure {
   margin: 0;
   min-width: 0;
 }
+/* Every work sits in the same square plate, uncropped */
+.home-projects figure > a {
+  display: block;
+  aspect-ratio: 1;
+  padding: 8%;
+  background: #ededea;
+}
+
 
 .home-projects img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 @media (min-width: 43rem) {
   .home-projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* Work in progress */
+.home-intro {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.home-intro h1 {
+  margin-top: 0;
+}
+
+@media (min-width: 60rem) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+    gap: 4rem;
+  }
+}
+
+.home-wip {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #ededea;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.home-wip h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.wip-latest {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.wip-latest > div {
+  grid-column: 2;
+}
+
+.wip-latest h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.wip-latest p {
+  margin: 0.5rem 0 0;
+}
+
+.wip-earlier {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #d4d4cf;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+
+.wip-earlier li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #d4d4cf;
+}
+
+.wip-earlier img {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+
+.wip-earlier time {
+  margin-inline-start: auto;
+  color: #666;
+  white-space: nowrap;
+}
+
+.wip-all {
+  margin: 1rem 0 0;
+}
+
+.wip-latest time,
+.wip-entry time,
+.wip-meta {
+  display: block;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.wip-index {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.wip-entry {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-block: 2rem;
+}
+
+.wip-entry > div {
+  grid-column: 2;
+}
+
+.wip-entry h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.wip-entry p {
+  margin: 0.25rem 0 0;
 }

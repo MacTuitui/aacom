@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <div class="wip-index">
+    <h1>{{ section.title }}</h1>
+    {{ section.content | safe }}
+
+    {% for post in section.pages %}
+      <article class="wip-entry">
+        {% if post.extra.cover %}
+          {% set thumb = resize_image(
+            path="content/" ~ post.colocated_path ~ post.extra.cover,
+            width=400, height=400, op="fill", format="webp", quality=80
+          ) %}
+          <img src="{{ thumb.url }}" width="{{ thumb.width }}" height="{{ thumb.height }}"
+               alt="" loading="lazy" decoding="async">
+        {% endif %}
+        <div>
+          <h2><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+          <time datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
+          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock content %}

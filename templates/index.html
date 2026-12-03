@@ -15,8 +15,61 @@
       </a>, 2021 — live generative clock — All minted iterations, one per minute.
     </figcaption>
   </figure>
-  <h1>{{ section.title }}</h1>
-  {{ section.content | safe }}
+
+    {% set wip = get_section(path="wip/_index.md") %}
+  <div class="home-intro">
+    <div>
+      <h1>{{ section.title }}</h1>
+      {{ section.content | safe }}
+    </div>
+
+    {% if wip.pages %}
+    {% set latest = wip.pages[0] %}
+    <aside class="home-wip" aria-labelledby="home-wip-title">
+      <h2 id="home-wip-title"><a href="{{ wip.permalink }}">{{ wip.title }}</a></h2>
+      <div class="wip-latest">
+        {% if latest.extra.cover %}
+          {% set cover = resize_image(
+            path="content/" ~ latest.colocated_path ~ latest.extra.cover,
+            width=480, height=600, op="fill", format="webp", quality=80
+          ) %}
+          <a href="{{ latest.permalink }}">
+            <img src="{{ cover.url }}" width="{{ cover.width }}" height="{{ cover.height }}"
+                 alt="{{ latest.extra.cover_alt | default(value="") }}" loading="lazy" decoding="async">
+          </a>
+        {% endif %}
+        <div>
+          <h3><a href="{{ latest.permalink }}">{{ latest.title }}</a></h3>
+          <time datetime="{{ latest.date }}">{{ latest.date | date(format="%-d %B %Y") }}</time>
+          {% if latest.description %}<p>{{ latest.description }}</p>{% endif %}
+        </div>
+      </div>
+
+      {% if wip.pages | length > 1 %}
+      <ul class="wip-earlier">
+        {% for post in wip.pages[1:4] %}
+          <li>
+            {% if post.extra.cover %}
+              {% set thumb = resize_image(
+                path="content/" ~ post.colocated_path ~ post.extra.cover,
+                width=120, height=120, op="fill", format="webp", quality=80
+              ) %}
+              <img src="{{ thumb.url }}" width="{{ thumb.width }}" height="{{ thumb.height }}"
+                   alt="" loading="lazy" decoding="async">
+            {% endif %}
+            <a href="{{ post.permalink }}">{{ post.title }}</a>
+            <time datetime="{{ post.date }}">{{ post.date | date(format="%B %Y") }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <p class="wip-all"><a href="{{ wip.permalink }}">All studio notes</a></p>
+    </aside>
+    {% endif %}
+  </div>
+
+  <h2><a href="{{ get_url(path='@/work/_index.md') }}">Selected work</a></h2>
   <div class="home-projects">
   {% for feature in section.extra.featured %}
     {% set project = get_page(path=feature.page) %}
