@@ -11,7 +11,7 @@ His work on the toy platform [toio](https://toio.io) has earned him various desi
 
 ## Exhibitions (selected)
 
-- [DeLaurentis Immersive](https://origine.cite-sciences.fr/fr/au-programme/evenements/de-laurentis-immersive), Paris (2026)
+- [DeLaurentis Immersive](https://www.cite-sciences.fr/fr/ressources/evenements-passes/delaurentis-immersive), Paris (2026)
 - [CODE+MATTER](https://codeplusmatter.com/artists/alexis-andre), Paris (2025)
 - Frames, Civic Canvas Gallery, Shibuya, Tokyo (2025)
 - POEMS IN CODE, CCBT x Yebisu Film Festival (2024)
